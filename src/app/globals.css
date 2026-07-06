@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Telugu:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@300;400;600;700&family=Baloo+2:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Yatra One', serif;
+  --font-body:    'Baloo 2', sans-serif;
+
+  --soil:    #1a0f00;
+  --earth:   #3d1f00;
+  --harvest: #f5a623;
+  --gold:    #ffd700;
+  --leaf:    #2d7d32;
+  --sprout:  #4caf50;
+  --sky:     #0288d1;
+  --grain:   #fff8e1;
+  --dusk:    #ff8f00;
+  --ember:   #ff5722;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: var(--soil);
+  color: var(--grain);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom Cursor ── */
+.farm-cursor {
+  width: 14px;
+  height: 14px;
+  background: var(--sprout);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 0 16px var(--sprout), 0 0 32px rgba(76,175,80,0.4);
+  transition: transform 0.1s ease;
+}
+.farm-cursor-trail {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(76,175,80,0.4);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.14s ease;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--soil); }
+::-webkit-scrollbar-thumb { background: var(--leaf); border-radius: 2px; }
+
+/* ── Glass card ── */
+.farm-card {
+  background: linear-gradient(135deg, rgba(61,31,0,0.7), rgba(26,15,0,0.8));
+  border: 1px solid rgba(245,166,35,0.2);
+  backdrop-filter: blur(14px);
+  transition: all 0.3s ease;
+}
+.farm-card:hover {
+  border-color: rgba(245,166,35,0.5);
+  box-shadow: 0 0 40px rgba(245,166,35,0.08);
+}
+
+/* ── Text gradients ── */
+.text-harvest-gradient {
+  background: linear-gradient(135deg, var(--harvest), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-leaf-gradient {
+  background: linear-gradient(135deg, var(--sprout), #a5d6a7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Chat bubbles ── */
+.bubble-farmer {
+  background: linear-gradient(135deg, rgba(61,31,0,0.9), rgba(107,58,31,0.7));
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 18px 18px 18px 4px;
+}
+.bubble-ai {
+  background: linear-gradient(135deg, rgba(45,125,50,0.25), rgba(76,175,80,0.15));
+  border: 1px solid rgba(76,175,80,0.3);
+  border-radius: 18px 18px 4px 18px;
+}
+
+/* ── Language button ── */
+.lang-btn {
+  transition: all 0.2s ease;
+  border: 1px solid rgba(245,166,35,0.25);
+  background: rgba(61,31,0,0.6);
+}
+.lang-btn.active, .lang-btn:hover {
+  background: rgba(245,166,35,0.15);
+  border-color: rgba(245,166,35,0.7);
+  color: var(--harvest);
+}
+
+/* ── Typing dots ── */
+.typing-dot {
+  width: 8px; height: 8px;
+  background: var(--sprout);
+  border-radius: 50%;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%,60%,100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ── Pulse ring ── */
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--sprout);
+  animation: pulseRing 2s ease-out infinite;
+}
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ── Scanlines overlay ── */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+}
+
+/* ── Section divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--harvest), transparent);
+  opacity: 0.25;
+}
